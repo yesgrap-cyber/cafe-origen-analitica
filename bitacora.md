@@ -25,3 +25,101 @@ Nota: `ventas[4]` es el quinto registro (los índices empiezan en 0).
 | 3 | Clientes repetidos: C01 aparece 3 veces, C02 y C03 dos veces. Contar registros no es lo mismo que contar clientes. | ids 1, 4, 11… | Para "número de clientes" usar valores únicos (por ejemplo con `Set`), nunca `ventas.length`. |
 | 4 | Productos de naturaleza distinta (café vs accesorios como Prensa francesa y Molino manual) y precios muy diferentes. Un promedio global mezclaría peras con manzanas. | ids 3, 7, 11 | Al analizar, separar café de accesorios o analizar por producto. |
 | 5 | Fechas como texto: no se pueden restar ni comparar como fechas reales. | todas | Convertir con `new Date(...)` solo cuando haga falta. El formato ISO permite ordenar alfabéticamente. |
+
+## Reto 2: Plan en pseudocódigo
+
+### valorVenta(venta)
+    devolver venta.cantidad * venta.precio
+
+### totalVendido(ventas)
+    total = 0                          (inicio: 0, el neutro de la suma)
+    para cada venta en ventas:         (recorro todas)
+        total = total + valorVenta(venta)
+    devolver total
+    Arreglo vacío: no entra al ciclo y devuelve 0.
+
+### unidadesVendidas(ventas)
+    unidades = 0
+    para cada venta en ventas:
+        unidades = unidades + venta.cantidad
+    devolver unidades
+    Arreglo vacío: devuelve 0.
+
+### ventaMayor(ventas)
+    mayor = null                       (aún no he visto ninguna venta)
+    para cada venta en ventas:
+        si mayor es null O valorVenta(venta) > valorVenta(mayor):
+            mayor = venta
+    devolver mayor                     (el registro completo)
+    Arreglo vacío: devuelve null.
+
+### ticketPromedio(ventas)
+    total = 0
+    validas = 0                        (contador)
+    para cada venta en ventas:
+        si venta.cantidad > 0:         (condición: venta válida)
+            total = total + valorVenta(venta)
+            validas = validas + 1
+    si validas es 0: devolver 0        (evita dividir entre cero)
+    devolver total / validas
+
+### ventasPorCiudad(ventas, ciudad)
+    buscada = ciudad sin espacios y en minúscula
+    total = 0
+    para cada venta en ventas:
+        si venta.ciudad sin espacios y en minúscula == buscada:
+            total = total + valorVenta(venta)
+    devolver total
+    Arreglo vacío o ciudad sin ventas: devuelve 0.
+
+
+### Comportamiento con arreglo vacío
+| Función | Devuelve | Justificación |
+|---|---|---|
+| totalVendido | 0 | Sin ventas, se vendió 0. Es el valor neutro de la suma. |
+| unidadesVendidas | 0 | Igual que el total. |
+| ventaMayor | null | No existe un registro que devolver; null significa "no hay". |
+| ticketPromedio | 0 | Evita dividir 0/0 (NaN). Se eligió 0 por simplicidad; null también sería válido. |
+| ventasPorCiudad | 0 | Sin ventas en esa ciudad, el total es 0. |
+
+## Trazas manuales
+
+### Traza de totalVendido (muestra completa)
+
+| Iteración | id | cantidad × precio | valorVenta | total acumulado |
+|---|---|---|---|---|
+| inicio | | | | 0 |
+| 1 | 1 | 2 × 42000 | 84000 | 84000 |
+| 2 | 2 | 1 × 26000 | 26000 | 110000 |
+| 3 | 3 | 1 × 95000 | 95000 | 205000 |
+| 4 | 4 | 1 × 42000 | 42000 | 247000 |
+| 5 | 5 | 3 × 45000 | 135000 | 382000 |
+| 6 | 6 | 2 × 26000 | 52000 | 434000 |
+| 7 | 7 | 1 × 120000 | 120000 | 554000 |
+| 8 | 8 | 0 × 42000 | 0 | 554000 |
+| 9 | 9 | 2 × 45000 | 90000 | 644000 |
+| 10 | 10 | 4 × 42000 | 168000 | 812000 |
+| 11 | 11 | 1 × 95000 | 95000 | 907000 |
+| 12 | 12 | 3 × 26000 | 78000 | **985000** |
+
+El programa devolvió 985000 y la traza también da 985000: coincide.
+
+### Traza de ventaMayor (muestra completa)
+
+| id | valorVenta | ¿Supera el valor de `mayor`? | `mayor` después |
+|---|---|---|---|
+| inicio | | | null |
+| 1 | 84000 | sí (mayor es null) | id 1 |
+| 2 | 26000 | no | id 1 |
+| 3 | 95000 | sí | id 3 |
+| 4 | 42000 | no | id 3 |
+| 5 | 135000 | sí | id 5 |
+| 6 | 52000 | no | id 5 |
+| 7 | 120000 | no | id 5 |
+| 8 | 0 | no | id 5 |
+| 9 | 90000 | no | id 5 |
+| 10 | 168000 | sí | **id 10** |
+| 11 | 95000 | no | id 10 |
+| 12 | 78000 | no | id 10 |
+
+El programa devolvió el registro con id 10 (valor 168000) y la traza también: coincide.
