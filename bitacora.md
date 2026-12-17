@@ -265,3 +265,17 @@ La original crece de forma cuadrática. Set y Map crecen de forma lineal y con 1
 Error que evité: si guardo el precio antes de preguntar, con 84.000 devuelve dos veces el mismo producto. Primero se pregunta y después se guarda.
 
 Pruebas: 87.000 (Huila 500 g + Sierra 500 g), 61.000 (Nariño 250 g + Taza) y 84.000 (sin combinación).
+
+## MiniReto 11: La mejor semana y el presupuesto
+
+| Función | Estrategia | Tiempo |
+|---|---|---|
+| mejorSemanaBruta | sumar cada bloque desde cero | O(n·k) |
+| mejorSemana | ventana deslizante | O(n) |
+| parMasCercano | ordenar y usar dos punteros | O(n log n) |
+
+En la ventana hay que restar el día que sale; si se olvida, termina sumando todo el mes.
+
+Pruebas: la mejor semana es del día 24 al 30 (3.670 mil). Presupuesto 100.000 da 97.000, 140.000 da 140.000 y 40.000 no tiene solución.
+
+Las ventas diarias de septiembre se leyeron de la gráfica de la clase y se comprobaron con sus totales.
