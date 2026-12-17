@@ -124,3 +124,11 @@ El programa devolvió 985000 y la traza también da 985000: coincide.
 | 12 | 78000 | no | id 10 |
 
 El programa devolvió el registro con id 10 (valor 168000) y la traza también: coincide.
+
+## Depuración
+
+### Código del Robot: el promedio daba NaN
+`ventas.reduce((s, v) => s + v.cantidad * v.precio) / ventas.length`
+
+Causa: `reduce` no tiene valor inicial, así que en la primera vuelta `s` es el primer objeto y la suma se vuelve texto (`[object Object]26000...`). Al dividirlo sale `NaN`.
+Corrección: pasar `0` como valor inicial.
