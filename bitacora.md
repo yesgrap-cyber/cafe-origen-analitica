@@ -199,3 +199,9 @@ Las dos dan el mismo resultado con 10.000 ventas.
 Memoria del motor: totalPorCiudad usa O(ciudades) y topProductosPorValor usa O(productos). Crecen con las categorías, no con las ventas.
 
 Decisión: en el motor dejo la versión de una pasada porque usa menos memoria, aunque la cadena se lee mejor.
+
+## MiniReto 8: Revisión de un compañero
+
+Observación: (pendiente)
+
+Mi respuesta: (pendiente)
