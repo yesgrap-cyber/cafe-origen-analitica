@@ -205,3 +205,50 @@ Decisión: en el motor dejo la versión de una pasada porque usa menos memoria, 
 Observación: (pendiente)
 
 Mi respuesta: (pendiente)
+
+## MiniReto 9: Clientes recurrentes
+
+### 1. Entender
+- Entrada: arreglo de ventas con la misma forma que `datos.js`.
+- Salida: arreglo de códigos de cliente con 2 o más ventas, sin repetidos.
+- Restricción: 100.000 ventas en menos de 1 segundo.
+- Decisión: se cuentan filas de venta, incluida la del id 8 (cantidad 0), porque
+  el cliente C06 sí hizo el pedido. Con los datos del Día 1 el resultado es C01, C02 y C03.
+
+### 2. Ejemplos y casos borde
+| Entrada | Salida esperada |
+|---|---|
+| Datos del Día 1 (12 ventas) | C01, C02, C03 |
+| Arreglo vacío | [] |
+| Un solo registro | [] |
+| Todas las ventas del mismo cliente | [ese cliente] |
+| Todos los clientes distintos | [] |
+| Cliente con 3 compras (C01) | aparece una sola vez |
+
+### 3. Fuerza bruta
+    recurrentes = []
+    para cada venta i:
+        para cada venta j que viene después de i:
+            si tienen el mismo cliente y no está en recurrentes: lo agrego
+Complejidad: O(n²). Con 100.000 ventas son unos 5.000 millones de comparaciones.
+
+### 4. Idea de optimización
+El trabajo repetido es recorrer todo el arreglo para cada venta.
+Si recuerdo lo ya visto en un Set o un Map, consulto en tiempo constante
+y basta una sola pasada: O(n).
+
+### 5. Implementación
+`clientesRecurrentesSet`, `comprasPorCliente` y `clientesRecurrentesMap` en `src/optimizadas.js`.
+
+### 6. Pruebas
+Comparo las tres versiones, ordenadas, con los datos del Día 1 y con 5.000 ventas generadas.
+
+### Tabla de tiempos (ms)
+
+| Ventas | Original | Set | Map |
+|---|---|---|---|
+| 1.000 | 6,6 | 0,4 | 2,8 |
+| 10.000 | 405 | 3,9 | 4,1 |
+| 100.000 | 123.063 (unos 2 minutos) | 51 | 104 |
+
+La original crece de forma cuadrática. Set y Map crecen de forma lineal y con 100.000 ventas cumplen el límite de 1 segundo.
