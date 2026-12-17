@@ -25,6 +25,7 @@ Nota: `ventas[4]` es el quinto registro (los índices empiezan en 0).
 | 3 | Clientes repetidos: C01 aparece 3 veces, C02 y C03 dos veces. Contar registros no es lo mismo que contar clientes. | ids 1, 4, 11… | Para "número de clientes" usar valores únicos (por ejemplo con `Set`), nunca `ventas.length`. |
 | 4 | Productos de naturaleza distinta (café vs accesorios como Prensa francesa y Molino manual) y precios muy diferentes. Un promedio global mezclaría peras con manzanas. | ids 3, 7, 11 | Al analizar, separar café de accesorios o analizar por producto. |
 | 5 | Fechas como texto: no se pueden restar ni comparar como fechas reales. | todas | Convertir con `new Date(...)` solo cuando haga falta. El formato ISO permite ordenar alfabéticamente. |
+| 6 | Ciudad con un espacio invisible al final: `"medellín "` y `"Bogotá "`. | ids 5 y 12 | Aplicar `trim()` antes de comparar o agrupar, sin modificar `datos.js`. |
 
 ## Reto 2: Plan en pseudocódigo
 
