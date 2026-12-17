@@ -202,9 +202,9 @@ Decisión: en el motor dejo la versión de una pasada porque usa menos memoria, 
 
 ## MiniReto 8: Revisión de un compañero
 
-Observación: (pendiente)
+Observación (revisión hecha con Claude, una IA): en el MiniReto 6 estimé unos 50 segundos para clientes recurrentes con 100.000 ventas, pero al medirlo en el MiniReto 9 tardó 123 segundos.
 
-Mi respuesta: (pendiente)
+Mi respuesta: la estimación salió de proyectar el tiempo de 16.000 ventas, así que era solo una aproximación. Con más datos también pesan el acceso a memoria y la búsqueda con `includes` en una lista de miles de clientes. Cuando hay una medición real, me quedo con la medida, y la conclusión no cambia: la versión original no cumple el límite de 1 segundo.
 
 ## MiniReto 9: Clientes recurrentes
 
