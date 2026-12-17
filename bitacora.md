@@ -252,3 +252,16 @@ Comparo las tres versiones, ordenadas, con los datos del Día 1 y con 5.000 vent
 | 100.000 | 123.063 (unos 2 minutos) | 51 | 104 |
 
 La original crece de forma cuadrática. Set y Map crecen de forma lineal y con 100.000 ventas cumplen el límite de 1 segundo.
+
+## MiniReto 10: Combos de regalo y frecuencias
+
+| Función | Estrategia | Tiempo |
+|---|---|---|
+| comboRegaloBruto | probar todas las parejas | O(n²) |
+| comboRegalo | Map (complemento) | O(n) |
+| productoEstrellaPorCiudad | un Map de conteo por ciudad | O(n) |
+| primerClienteUnico | Map de conteo y un segundo recorrido | O(n) |
+
+Error que evité: si guardo el precio antes de preguntar, con 84.000 devuelve dos veces el mismo producto. Primero se pregunta y después se guarda.
+
+Pruebas: 87.000 (Huila 500 g + Sierra 500 g), 61.000 (Nariño 250 g + Taza) y 84.000 (sin combinación).
