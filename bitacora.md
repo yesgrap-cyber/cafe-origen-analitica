@@ -156,3 +156,33 @@ Predicción: si n se multiplica por 10, ¿por cuánto se multiplican las operaci
 | primeraVenta | × 1 | × 1 |
 
 ventaMayor hace 2 operaciones por venta (visitar y comparar), pero 2n sigue siendo O(n).
+
+## MiniReto 6: El reporte que se volvió lento
+
+Traza con 5 ventas:
+
+| Venta | Se compara con | Comparaciones |
+|---|---|---|
+| 1 | 2, 3, 4, 5 | 4 |
+| 2 | 3, 4, 5 | 3 |
+| 3 | 4, 5 | 2 |
+| 4 | 5 | 1 |
+| Total | | 10 |
+
+Con n ventas son n × (n − 1) / 2 comparaciones: O(n²).
+
+`includes` también recorre un arreglo, pero `&&` hace que solo se ejecute cuando los clientes coinciden. Si se ejecutara en cada vuelta, podría llegar a O(n³).
+
+Tiempos medidos:
+
+| Ventas | Tiempo | Frente al anterior |
+|---|---|---|
+| 1.000 | 7 ms | - |
+| 2.000 | 16 ms | × 2,2 |
+| 4.000 | 62 ms | × 4,0 |
+| 8.000 | 261 ms | × 4,2 |
+| 16.000 | 1.279 ms | × 4,9 |
+
+Estimación: con 100.000 ventas (n × 6,25, tiempo × 39) tardaría unos 50 segundos. Con 1.000.000 (n × 62,5, tiempo × 3.900) tardaría cerca de 1 hora y 20 minutos.
+
+**Explicación para la gerente:** para saber quién compra más de una vez, el reporte revisa cada venta contra todas las que vienen después. Cuando las ventas se duplican, el trabajo se multiplica más o menos por cuatro. Con un millón de ventas, lo que hoy tarda segundos pasaría a tardar más de una hora.
