@@ -143,3 +143,16 @@ Corrección: pasar `0` como valor inicial.
 | Prueba | Imprimir las ciudades entre corchetes | Total y cantidad del día: 0 y 0 |
 | Causa | Se agrupa sin normalizar | `0 / 0` da `NaN` en JavaScript |
 | Corrección | Agrupar por `nombreCiudad` | Sin ventas válidas, devolver 0 |
+
+## MiniReto 5: ¿Cuánto cuesta cada reporte?
+
+Predicción: si n se multiplica por 10, ¿por cuánto se multiplican las operaciones?
+
+| Función | Predicción | Resultado con medir.js |
+|---|---|---|
+| totalVendido | × 10 | × 10 |
+| ventaMayor | × 10 | × 10 |
+| totalPorCiudad | × 10 | × 10 |
+| primeraVenta | × 1 | × 1 |
+
+ventaMayor hace 2 operaciones por venta (visitar y comparar), pero 2n sigue siendo O(n).
