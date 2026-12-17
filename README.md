@@ -9,3 +9,4 @@ Proyecto de análisis del historial de ventas de Café Origen con JavaScript y N
     node SRC/reporte.js
     node SRC/medir.js
     node SRC/recurrentes.js
+    node SRC/totalCiudad.js

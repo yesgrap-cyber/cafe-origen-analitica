@@ -186,3 +186,16 @@ Tiempos medidos:
 Estimación: con 100.000 ventas (n × 6,25, tiempo × 39) tardaría unos 50 segundos. Con 1.000.000 (n × 62,5, tiempo × 3.900) tardaría cerca de 1 hora y 20 minutos.
 
 **Explicación para la gerente:** para saber quién compra más de una vez, el reporte revisa cada venta contra todas las que vienen después. Cuando las ventas se duplican, el trabajo se multiplica más o menos por cuatro. Con un millón de ventas, lo que hoy tarda segundos pasaría a tardar más de una hora.
+
+## MiniReto 7: Tiempo, memoria y cadenas de métodos
+
+| Versión de totalCiudad | Recorridos | Arreglos nuevos | Tiempo | Espacio |
+|---|---|---|---|---|
+| Cadena (map, filter, map, reduce) | 4 | 3 | O(n) | O(n) |
+| Una pasada (for...of) | 1 | 0 | O(n) | O(1) |
+
+Las dos dan el mismo resultado con 10.000 ventas.
+
+Memoria del motor: totalPorCiudad usa O(ciudades) y topProductosPorValor usa O(productos). Crecen con las categorías, no con las ventas.
+
+Decisión: en el motor dejo la versión de una pasada porque usa menos memoria, aunque la cadena se lee mejor.
