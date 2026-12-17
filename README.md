@@ -3,5 +3,6 @@
 Proyecto de análisis del historial de ventas de Café Origen con JavaScript y Node.js.
 
 ## Cómo ejecutar
-    node src/explorar.js
+    node SRC/explorar.js
+    node SRC/probar.js
     
