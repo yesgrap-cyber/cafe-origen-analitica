@@ -102,6 +102,9 @@ function topProductosPorValor(ventas, k) {
     .slice(0, k);
 }
 
+// MiniReto 4
+const ventasDelDia = (ventas, fecha) => ventas.filter((v) => v.fecha === fecha);
+
 module.exports = {
   valorVenta,
   totalVendido,
@@ -111,5 +114,5 @@ module.exports = {
   ventasPorCiudad,
   normalizar, nombreCiudad,
   totalVendidoM, unidadesVendidasM, ventaMayorM, ticketPromedioM, ventasPorCiudadM,
-  totalPorCiudad, unidadesPorProducto, topProductosPorValor,
+  totalPorCiudad, unidadesPorProducto, topProductosPorValor, ventasDelDia,
 };

@@ -132,3 +132,14 @@ El programa devolvió el registro con id 10 (valor 168000) y la traza también: 
 
 Causa: `reduce` no tiene valor inicial, así que en la primera vuelta `s` es el primer objeto y la suma se vuelve texto (`[object Object]26000...`). Al dividirlo sale `NaN`.
 Corrección: pasar `0` como valor inicial.
+
+### Errores reportados por Gerencia
+
+| Paso | Error 1 | Error 2 |
+|---|---|---|
+| Síntoma | Bogotá aparece dos veces | El ticket promedio sale NaN |
+| Entrada | venta 12: ciudad `"Bogotá "` | `ventasDelDia(ventas, "2026-09-07")` devuelve `[]` |
+| Hipótesis | Hay un espacio invisible | Se divide entre cero ventas |
+| Prueba | Imprimir las ciudades entre corchetes | Total y cantidad del día: 0 y 0 |
+| Causa | Se agrupa sin normalizar | `0 / 0` da `NaN` en JavaScript |
+| Corrección | Agrupar por `nombreCiudad` | Sin ventas válidas, devolver 0 |
