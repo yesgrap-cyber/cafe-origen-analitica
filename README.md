@@ -1,14 +1,24 @@
-# Café Origen: Analítica de ventas
+# Analítica Café Origen v1.0
 
-Proyecto de análisis del historial de ventas de Café Origen con JavaScript y Node.js.
+Reporte de ventas de Café Origen hecho con JavaScript y Node.js.
 
 ## Cómo ejecutar
-    node SRC/explorar.js
-    node SRC/probar.js
-    node SRC/verificar.js
-    node SRC/reporte.js
-    node SRC/medir.js
-    node SRC/recurrentes.js
-    node SRC/totalCiudad.js
+    node src/reporte.js           # con las 12 ventas de ejemplo
+    node src/reporte.js 100000    # con 100.000 ventas generadas
 
-Informe de rendimiento: ver RENDIMIENTO.md
+## Qué muestra el reporte
+- Resumen general, ventas por ciudad y top 3 de productos
+- Clientes recurrentes y cliente para cupón
+- Producto estrella por ciudad
+- Combo para una tarjeta de regalo y mejor semana de septiembre
+
+## Pruebas
+    node src/probar.js       # funciones con ciclos
+    node src/verificar.js    # ciclos contra métodos
+    node src/verificar9.js   # original contra Set y Map
+    node src/probar10.js     # combos y frecuencias
+    node src/probar11.js     # mejor semana y presupuesto
+    node src/medir.js        # conteo de operaciones
+    node src/medir9.js       # tiempos de clientes recurrentes
+
+Ver también RENDIMIENTO.md y bitacora.md.

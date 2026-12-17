@@ -279,3 +279,13 @@ En la ventana hay que restar el día que sale; si se olvida, termina sumando tod
 Pruebas: la mejor semana es del día 24 al 30 (3.670 mil). Presupuesto 100.000 da 97.000, 140.000 da 140.000 y 40.000 no tiene solución.
 
 Las ventas diarias de septiembre se leyeron de la gráfica de la clase y se comprobaron con sus totales.
+
+## MiniReto 12: Cierre de la semana (v1.0)
+
+| MiniRetos | Versión | Qué hice |
+|---|---|---|
+| 1 a 4 | v0.1 | Datos, indicadores, agrupaciones y primer reporte |
+| 5 a 8 | v0.2 | Contar operaciones, medir y encontrar el punto débil |
+| 9 a 12 | v1.0 | Set, Map, ventana deslizante, dos punteros y reporte final |
+
+Método usado: entender, ejemplos, fuerza bruta, optimizar, implementar y probar.

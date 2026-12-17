@@ -30,3 +30,12 @@ Los tiempos cambian según el equipo; lo importante es cómo crecen.
 
 - ¿Qué trabajo se repite? Cada venta vuelve a buscar al cliente en todas las demás.
 - ¿Qué se podría guardar? Un registro de los clientes ya vistos.
+
+## v1.0: antes y después
+
+| Versión | 10.000 ventas | 100.000 ventas |
+|---|---|---|
+| v0.1: clientes recurrentes original | 411 ms | 123 s (unos 2 minutos) |
+| v1.0: reporte completo | 56 ms | 309 ms |
+
+El reporte v1.0 cumple el límite de 1 segundo con 100.000 ventas. La diferencia se logró recordando los clientes ya vistos en un Set: se pasó de O(n²) a O(n) usando un poco más de memoria.
