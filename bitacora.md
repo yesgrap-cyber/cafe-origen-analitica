@@ -27,6 +27,20 @@ Nota: `ventas[4]` es el quinto registro (los índices empiezan en 0).
 | 5 | Fechas como texto: no se pueden restar ni comparar como fechas reales. | todas | Convertir con `new Date(...)` solo cuando haga falta. El formato ISO permite ordenar alfabéticamente. |
 | 6 | Ciudad con un espacio invisible al final: `"medellín "` y `"Bogotá "`. | ids 5 y 12 | Aplicar `trim()` antes de comparar o agrupar, sin modificar `datos.js`. |
 
+### Casos borde probados
+
+| Tipo | Caso | Cómo lo maneja el algoritmo | Dónde se prueba |
+|---|---|---|---|
+| Vacío | Arreglo sin ventas | Los totales dan 0, la venta mayor es null, el ticket es 0 y no hay recurrentes | probar.js, verificar.js, verificar9.js |
+| Repetidos | C01 compra 3 veces | Aparece una sola vez porque se guarda en un Set | verificar9.js |
+| Repetidos | La misma ciudad escrita distinto o con espacios | Se quitan los espacios y se pasa a minúscula antes de comparar | probar.js, verificar.js |
+| Extremo | Un solo registro | Los totales son los de ese registro y no hay recurrentes | probar.js, verificar.js, verificar9.js |
+| Extremo | Todas las ventas del mismo cliente | Devuelve solo ese cliente | verificar9.js |
+| Extremo | Todos los clientes distintos | Devuelve un arreglo vacío | verificar9.js |
+| Extremo | Venta con cantidad 0 | Aporta 0 pesos y no cuenta en el ticket promedio | verificar.js |
+| Extremo | Presupuesto que no alcanza | Responde "sin solución" | probar11.js |
+| Extremo | 100.000 ventas | El reporte termina en menos de 1 segundo | reporte.js 100000 |
+
 ## Reto 2: Plan en pseudocódigo
 
 ### valorVenta(venta)

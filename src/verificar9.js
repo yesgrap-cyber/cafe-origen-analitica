@@ -21,4 +21,12 @@ verificar('5.000 generadas ', generarVentas(5000));
 verificar('Arreglo vacío   ', []);
 verificar('Un registro     ', [ventas[0]]);
 
+// Casos extremos: todas las ventas del mismo cliente y todos distintos
+const mismoCliente = [ventas[0], ventas[3], ventas[10]]; // las 3 son de C01
+const todosDistintos = [ventas[0], ventas[1], ventas[2]]; // C01, C02 y C03
+verificar('Mismo cliente   ', mismoCliente);
+verificar('Todos distintos ', todosDistintos);
+
+console.log('Mismo cliente (esperado C01):', clientesRecurrentesSet(mismoCliente));
+console.log('Todos distintos (esperado vacio):', clientesRecurrentesSet(todosDistintos));
 console.log('Recurrentes Día 1:', clientesRecurrentesSet(ventas).sort());
